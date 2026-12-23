@@ -20,11 +20,11 @@ a:hover { color: #ffffff; border-color: #aaa; }
 .divider { width: 100%; height: 1px; background: #222; margin: 1.5rem 0; }
 
 footer { border-top: 0.5px solid #1a1a1a; margin-top: 2rem; padding: 2rem 0; text-align: center; }
-footer p { font-size: 0.72rem; letter-spacing: 0.1em; color: #444; }
+footer p { font-size: 0.62rem; letter-spacing: 0.1em; color: #444; }
 footer a { color: #444; text-decoration: none; transition: color 0.2s; }
 footer a:hover { color: #888; }
 
-html { scrollbar-gutter: stable; }
+html { scrollbar-gutter: stable; font-size: 125%;}
 
 .socials a {
     display: flex;
