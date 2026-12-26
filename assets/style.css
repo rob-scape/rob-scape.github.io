@@ -1,51 +1,303 @@
+/* =========================================================
+   scaepe — shared styles
+   All pages use only this file. No <style> blocks in pages.
+   ========================================================= */
+
+
+/* =========================================================
+   THEME
+   All colours live here. Rules below only use var(--…).
+   To switch to light: uncomment the LIGHT block below.
+   (It comes later in the file, so it overrides DARK.)
+   ========================================================= */
+
+/* ---------- DARK (active) ---------- */
+:root {
+  /* backgrounds */
+  --bg:               #1c1c1e;   /* page */
+  --surface:          #161616;   /* image + video placeholders */
+
+  /* text, brightest to faintest */
+  --text-strong:      #ffffff;   /* link hover */
+  --text:             #e0e0e0;   /* headings, names, hovers */
+  --text-body:        #bbb;      /* running text */
+  --text-muted:       #888;      /* nav, taglines, card labels, legal text */
+  --text-faint:       #555;      /* small uppercase titles, footer */
+
+  /* lines */
+  --line:             #222;      /* divider, section + footer top line */
+  --underline:        #666;      /* default link underline */
+  --underline-hover:  #aaa;
+  --underline-faint:  #444;      /* legal page links */
+
+  /* content links (text, dropdown names, link list, contact) */
+  --link:             #f2c94c;
+  --link-hover:       var(--link);   /* same colour, hover only adds underline */
+
+  /* social icons */
+  --icon:             #666;
+  --icon-hover:       #e0e0e0;
+
+  /* buttons */
+  --btn-bg:           #ededed;
+  --btn-bg-hover:     #d9d9d9;
+  --btn-text:         #000000;
+  --btn-border:       #cccccc;
+  --btn-border-hover: #999;
+
+  /* video consent overlay (sits on a photo, usually stays dark) */
+  --overlay:          rgba(0,0,0,0.65);
+  --overlay-text:     #bbb;
+  --overlay-link:     #e0e0e0;
+
+  /* logo: none = as is, invert(1) = flip black/white */
+  --logo-filter:      none;
+
+  /* layout */
+  --content-width:    680px;
+  --lockup-size:      128px;     /* height of "scaepe" in the header; shrinks automatically when space is short */
+
+  /* type */
+  --text-size:        1.05rem;   /* running text, dropdown text, link list */
+  --line-height:      1.7;
+  --item-name-size:   1.35rem;   /* dropdown item names */
+  --small-title-size: 1rem;      /* tagline, dropdown title */
+}
+
+/* ---------- LIGHT (inactive — first guesses, not tuned) ----------
+:root {
+  --bg:               #f4f4f2;
+  --surface:          #e8e8e6;
+
+  --text-strong:      #000000;
+  --text:             #1c1c1e;
+  --text-body:        #444;
+  --text-muted:       #777;
+  --text-faint:       #999;
+
+  --line:             #ddd;
+  --underline:        #999;
+  --underline-hover:  #444;
+  --underline-faint:  #ccc;
+
+  --link:             #b03030;
+  --link-hover:       #801818;
+
+  --icon:             #888;
+  --icon-hover:       #1c1c1e;
+
+  --btn-bg:           #1c1c1e;
+  --btn-bg-hover:     #333;
+  --btn-text:         #f4f4f2;
+  --btn-border:       #1c1c1e;
+  --btn-border-hover: #333;
+
+  --overlay:          rgba(0,0,0,0.65);
+  --overlay-text:     #bbb;
+  --overlay-link:     #e0e0e0;
+
+  --logo-filter:      invert(1);
+}
+---------- end LIGHT ---------- */
+
+
+/* ---------- Base ---------- */
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #0e0e0e; color: #e0e0e0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; min-height: 100vh; }
-.site-wrapper { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }font
+html { scrollbar-gutter: stable; }
+body { background: var(--bg); color: var(--text); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; min-height: 100vh; }
+.site-wrapper { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
 
-#site-header { display: flex; justify-content: center; }
-header { display: flex; flex-direction: column; align-items: center; padding: 2.5rem 0 1.5rem; }
-.logo img { height: 60px; width: auto; }
+a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--underline); transition: color 0.2s, border-color 0.2s; }
+a:hover { color: var(--text-strong); border-color: var(--underline-hover); }
 
-nav { margin-top: 1.2rem; display: flex; gap: 2rem; }
-nav a { color: #999; text-decoration: none; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; }
-nav a:hover { color: #e0e0e0; }
 
-.socials { display: flex; gap: 1.2rem; margin-top: 1.2rem; align-items: center; }
-.socials a { color: #666; transition: color 0.2s; display: flex; align-items: center; }
-.socials a:hover { color: #e0e0e0; }
+/* ---------- Header (injected by header.js) ----------
+   Desktop: lockup left · socials + about stacked on the right
+   Mobile:  lockup full width · socials left + about right below */
 
-a { color: inherit; text-decoration: none; border-bottom: 0.5px solid #666; transition: color 0.2s, border-color 0.2s; }
-a:hover { color: #ffffff; border-color: #aaa; }
+.site-header { display: flex; justify-content: space-between; align-items: center; column-gap: 2rem; padding: 3rem 0 2rem; }
 
-.divider { width: 100%; height: 1px; background: #222; margin: 1.5rem 0; }
+/* lockup = "Robert Heel / scaepe" + logo. Size: --lockup-size.
+   Letter-spacing of the name and logo height are set by header.js. */
+.lockup { display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: 0.22em; font-size: var(--lockup-size); line-height: 1; color: var(--text); border-bottom: none; text-decoration: none; }
+.lockup:hover { color: var(--text); }
+.lockup-text { display: flex; flex-direction: column; }
+.lockup-name { font-size: 0.24em; font-weight: 400; text-transform: uppercase; white-space: nowrap; width: max-content; margin-bottom: 0.12em; }
+.lockup-mark { font-size: 1em; font-weight: 300; line-height: 0.82; letter-spacing: -0.01em; white-space: nowrap; width: max-content; }
+.lockup-logo { display: block; width: auto; height: var(--logo-box-h, 1.09em); filter: var(--logo-filter); }   /* --logo-box-h = text height, set by header.js */
+.lockup-probe { display: inline-block; width: 0; height: 1ex; }   /* invisible helper: marks the x-height for header.js */
 
-footer { border-top: 0.5px solid #1a1a1a; margin-top: 2rem; padding: 2rem 0; text-align: center; }
-footer p { font-size: 0.62rem; letter-spacing: 0.1em; color: #444; }
-footer a { color: #444; text-decoration: none; transition: color 0.2s; }
-footer a:hover { color: #888; }
+.header-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
 
-html { scrollbar-gutter: stable; font-size: 125%;}
+.header-nav { display: flex; gap: 2rem; }
+.header-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; }
+.header-nav a:hover { color: var(--text); }
 
+
+/* ---------- Socials (inside the header) ---------- */
+
+.socials { display: flex; gap: 1.2rem; align-items: center; }
 .socials a {
-    display: flex;
-    align-items: center;
-    width: 18px;
-    height: 18px;
-    background-color: #666;
-    transition: background-color 0.2s;
-    -webkit-mask-size: cover;
-    mask-size: cover;
+  display: flex;
+  align-items: center;
+  width: 18px;
+  height: 18px;
+  background-color: var(--icon);
+  transition: background-color 0.2s;
+  -webkit-mask-size: cover;
+  mask-size: cover;
 }
-.socials a:hover {
-    background-color: #e0e0e0;
-}
+.socials a:hover { background-color: var(--icon-hover); }
 
-#site-socials { display: flex; justify-content: center; }
-.socials a[title="Instagram"] { -webkit-mask: url(social-icons/instagram.svg) no-repeat center; mask: url(social-icons/instagram.svg) no-repeat center; }
-.socials a[title="Bandcamp"] { -webkit-mask: url(social-icons/bandcamp.svg) no-repeat center; mask: url(social-icons/bandcamp.svg) no-repeat center; }
+.socials a[title="Instagram"]  { -webkit-mask: url(social-icons/instagram.svg)  no-repeat center; mask: url(social-icons/instagram.svg)  no-repeat center; }
+.socials a[title="Bandcamp"]   { -webkit-mask: url(social-icons/bandcamp.svg)   no-repeat center; mask: url(social-icons/bandcamp.svg)   no-repeat center; }
 .socials a[title="Soundcloud"] { -webkit-mask: url(social-icons/soundcloud.svg) no-repeat center; mask: url(social-icons/soundcloud.svg) no-repeat center; }
-.socials a[title="GitHub"] { -webkit-mask: url(social-icons/github.svg) no-repeat center; mask: url(social-icons/github.svg) no-repeat center; }
+.socials a[title="GitHub"]     { -webkit-mask: url(social-icons/github.svg)     no-repeat center; mask: url(social-icons/github.svg)     no-repeat center; }
+
+
+/* ---------- Divider & footer ---------- */
+
+.divider { width: 100%; height: 1px; background: var(--line); margin: 1.5rem 0; }
+
+footer { border-top: 0.5px solid var(--line); margin-top: 2rem; padding: 2rem 0; text-align: center; }
+footer p { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--text-faint); }
+footer a { color: var(--text-faint); text-decoration: none; transition: color 0.2s; }
+footer a:hover { color: var(--text-muted); }
+
+
+/* =========================================================
+   Components
+   ========================================================= */
+
+
+/* ---------- Page title + tagline (h1 at top of a page) ---------- */
+
+.page-title { font-size: 1.6rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; max-width: var(--content-width); margin: 0 auto 0.5rem; text-align: center; }
+.page-tagline { font-size: var(--small-title-size); color: var(--text-muted); letter-spacing: 0.1em; max-width: var(--content-width); margin: 0 auto 2rem; text-align: center; }
+
+
+/* ---------- Buttons ---------- */
+
+.button-bar { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; justify-content: center; }
+.btn { display: inline-block; text-decoration: none; color: var(--btn-text); background: var(--btn-bg); border: 0.5px solid var(--btn-border); border-radius: 10px; padding: 0.5rem 1.25rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.15s, border-color 0.15s, background 0.15s, transform 0.15s; }
+.btn:hover { color: var(--btn-text); border-color: var(--btn-border-hover); background: var(--btn-bg-hover); transform: scale(0.98); }
+
+
+/* ---------- Prose (running text block) ---------- */
+
+.prose { max-width: var(--content-width); font-size: var(--text-size); line-height: var(--line-height); color: var(--text-body); margin: 0 auto 1.2rem; }
+.prose p { margin-bottom: 1rem; }
+.prose img { width: 100%; display: block; margin: 0 auto 2rem; }
+
+/* variant: standalone text page (about) — more space */
+.prose--spacious { margin-bottom: 4rem; }
+.prose--spacious p { margin-bottom: 1.2rem; }
+
+
+/* ---------- Dropdown (text toggle: <details class="dropdown">) ---------- */
+
+.dropdown { max-width: var(--content-width); margin: 0 auto 2rem; }
+.dropdown-title { font-size: var(--small-title-size); letter-spacing: 0.2em; color: var(--text-body); margin-bottom: 1.5rem; cursor: pointer; user-select: none; list-style: none; }
+.dropdown-title::-webkit-details-marker { display: none; }
+.dropdown-title::after { content: ' +'; color: var(--text-body); }
+.dropdown[open] > .dropdown-title::after { content: ' −'; }
+
+.dropdown-item { padding: 0.5rem 0; }
+.dropdown-item-name { font-size: var(--item-name-size); color: var(--text); margin-bottom: 0.2rem; }
+.dropdown-item-desc { font-size: var(--text-size); color: var(--text); line-height: var(--line-height); }
+
+/* variant: bold item names */
+.dropdown--bold .dropdown-item-name { font-weight: 700; }
+
+
+/* ---------- Section (block with a line on top) ---------- */
+
+.section { max-width: var(--content-width); margin: 0 auto 4rem; padding-top: 2rem; border-top: 0.5px solid var(--line); }
+.section-title { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 1rem; }
+
+.contact-link { font-size: var(--text-size); }
+
+
+/* ---------- Content links (coloured, underline on hover) ---------- */
+
+.prose a,
+.dropdown-item-name a,
+.link-list a,
+a.contact-link { color: var(--link); border-bottom: none; text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: color 0.2s; }
+.prose a:hover,
+.dropdown-item-name a:hover,
+.link-list a:hover,
+a.contact-link:hover { color: var(--link-hover); text-decoration: underline; }
+
+
+/* ---------- Link list (use together with .section) ---------- */
+
+.link-list p { font-size: var(--text-size); color: var(--text-body); line-height: var(--line-height); }
+
+
+/* ---------- Gallery (main image + clickable thumbs) ---------- */
+
+.gallery { max-width: var(--content-width); margin: 0 auto 3rem; }
+.gallery-main { width: 100%; display: block; }
+.gallery-thumbs { display: flex; justify-content: center; gap: 1rem; margin-top: 0.5rem; }
+.gallery-thumb { width: 80px; aspect-ratio: 1/1; object-fit: cover; cursor: pointer; opacity: 0.5; transition: opacity 0.2s; }
+.gallery-thumb.active,
+.gallery-thumb:hover { opacity: 1; }
+
+
+/* ---------- Video (YouTube with consent overlay, use with .section) ---------- */
+
+.video iframe { width: 100%; aspect-ratio: 16/9; border: none; display: block; }
+.video-consent { position: relative; aspect-ratio: 16/9; background-size: cover; background-position: center; background-color: var(--surface); }
+.video-consent-box { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; text-align: center; background: var(--overlay); }
+.video-consent-box p { font-size: 0.8rem; line-height: 1.6; color: var(--overlay-text); max-width: 460px; margin: 0; }
+.video-consent-box a { color: var(--overlay-link); }
+.video-load { cursor: pointer; font-family: inherit; }
+
+
+/* ---------- Cards (index grid) ---------- */
+
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 1rem 0 4rem; }
+.card { display: block; text-decoration: none; color: inherit; }
+.card img { width: 100%; aspect-ratio: 850/515; object-fit: contain; background: var(--surface); display: block; transition: opacity 0.25s; }
+.card:hover img { opacity: 0.8; }
+.card-label { margin-top: 0.7rem; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); text-align: center; }
+.card:hover .card-label { color: var(--text); }
+
+
+/* ---------- Legal pages (imprint, privacy) ---------- */
+
+.legal { max-width: var(--content-width); margin: 0 auto 4rem; }
+.legal h1 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 2rem; font-weight: 400; }
+.legal h2 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint); margin: 2rem 0 0.75rem; font-weight: 400; }
+.legal p, .legal li { font-size: 0.85rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 0.5rem; }
+.legal ul { padding-left: 1.2rem; margin-bottom: 0.5rem; }
+.legal a { color: var(--text-muted); text-decoration: none; border-bottom: 0.5px solid var(--underline-faint); transition: color 0.2s; }
+.legal a:hover { color: var(--text); }
+
+
+/* =========================================================
+   Mobile
+   ========================================================= */
 
 @media (max-width: 700px) {
-  nav { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .site-header { flex-direction: column; align-items: stretch; row-gap: 1.6rem; padding: 2rem 0 1.5rem; }
+  .lockup { align-self: flex-start; }
+  .header-meta { flex-direction: row; justify-content: space-between; align-items: center; }
+  .gallery-thumbs { gap: 0.5rem; }
+  .gallery-thumb { width: auto; flex: 1 1 0; min-width: 0; max-width: 80px; }   /* thumbs shrink to share the row */
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 701px) {
+  /* header: "scaepe", ABOUT and the logo share one baseline */
+  .site-header { align-items: last baseline; }
+  .lockup { align-items: last baseline; }
+  .site-header--logo-xheight .lockup-logo { height: 1ex; }   /* 1ex = height of the lowercase letters */
+
+  /* HEADER_POS 'center': three columns (empty | lockup | socials + about), lockup in the true page centre */
+  .site-header--center { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .site-header--center .lockup { grid-column: 2; }
+  .site-header--center .header-meta { grid-column: 3; justify-self: end; }
 }

@@ -15,39 +15,32 @@
     <meta property="og:image" content="https://scaepe.ing/noisferatu/Noisferatu_freigestellt_01.png">
 
   <link rel="stylesheet" href="assets/style.css">
-  <style>
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 1rem 0 4rem; }
-  .instrument-card { display: block; text-decoration: none; color: inherit; }
-  .instrument-card img { width: 100%; aspect-ratio: 850/515; object-fit: contain; background: #161616; display: block; transition: opacity 0.25s; }
-  .instrument-card:hover img { opacity: 0.8; }
-  .instrument-card .card-label { margin-top: 0.7rem; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: #888; text-align: center; }
-  .instrument-card:hover .card-label { color: #e0e0e0; }
-  @media (max-width: 700px) {
-    .grid { grid-template-columns: 1fr; }
-  }
-</style>
 
 </head>
 <body>
 
 <div class="site-wrapper">
   <div id="site-header"></div>
-  <div id="site-socials"></div>
   <div class="divider"></div>
 
   <script>const BASE = '';</script>
   <script src="assets/header.js"></script>
-  <script src="assets/socials.js"></script>
+  <script src="assets/site.js" defer></script>
 
-  <main class="grid">
+  <main class="card-grid">
 
-    <a href="noisferatu/noisferatu.html" class="instrument-card">
+    <a href="mod1-firmwares/mod1-firmwares.html" class="card">
+      <img src="mod1-firmwares/mod1-firmwares-start.jpg" alt="Mod1">
+      <div class="card-label">Mod1 firmwares</div>
+    </a>
+
+    <a href="noisferatu/noisferatu.html" class="card">
       <img src="noisferatu/Noisferatu_freigestellt_01.png" alt="Noisferatu">
       <div class="card-label">Noisferatu</div>
     </a>
-
+    
     <!-- add more instruments here, same structure:
-    <a href="nextinstrument/nextinstrument.html" class="instrument-card">
+    <a href="nextinstrument/nextinstrument.html" class="card">
       <img src="nextinstrument/nextinstrument_photo.jpg" alt="Next Instrument">
       <div class="card-label">Next Instrument</div>
     </a>

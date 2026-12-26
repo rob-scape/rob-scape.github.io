@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mod1 — scaepe</title>
+    <meta name="description" content="Alternatives firmwares for the mod1 module by Robert Heel scaepe. Open source, free to use and modify">
+
+    <!-- Open Graph / Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://scaepe.ing/mod1-firmwares/mod1-firmwares.html">
+    <meta property="og:title" content="Mod 1 firmwares Robert Heel scaepe">
+    <meta property="og:description" content="Mod 1 is an opensource Eurorack module by Hagiwo. Here you find alternative firmwares that explore generative systems and emergent behavior rather than static, predictable modulation.">
+    <meta property="og:image" content="https://scaepe.ing/mod1-firmwares/mod1-firmwares-start.jpg">
+  
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="site-wrapper">
+  <div id="site-header"></div>
+  <div class="divider"></div>
+
+  <script>const BASE = '../';</script>
+  <script src="../assets/header.js"></script>
+  <script src="../assets/site.js" defer></script>
+
+  <main>
+
+    <h1 class="page-title">Mod1 firmwares</h1>
+    <p class="page-tagline">Alternative firmwares for mod1 by Hagiwo</p>
+
+    <div class="button-bar">
+      <a href="https://robertheel.com/content/mod1firmwareflasher/" class="btn" target="_blank" rel="noopener noreferrer">firmware flasher</a>
+      <a href="https://github.com/rob-scape/hgw-mod1-firmwares" class="btn" target="_blank" rel="noopener noreferrer">github</a>
+    </div>
+
+  <div class="prose">
+    <p>I wrote quite a few firmwares for the mod1 module by Hagiwo. All ino files are available on my <a href="https://github.com/rob-scape/hgw-mod1-firmwares" target="_blank" rel="noopener noreferrer">Github</a> or you can use my <a href="https://robertheel.com/content/mod1firmwareflasher/" target="_blank" rel="noopener noreferrer">firmware flasher</a> to directly flash firmwares to your module.</p>
+    
+    <a href="https://robertheel.com/content/mod1firmwareflasher/" target="_blank" rel="noopener noreferrer">
+    <img src="mod1-firmwareflasher.png" alt="Screenshot of a website to flash firmware.">
+    </a>
+
+    <p>Some of these firmwares explore generative systems and emergent behavior rather than static, predictable modulation. Several employ chaos theory, others leverage dynamic systems, probability, and controllable entropy.</p>
+    <p>What sets these apart is the focus on control over unpredictability: parameters tune the character of chaos, the pull toward order, or the probability of surprise. </p>
+    <p>The result is modulation that breathes, drifts, and evolves over time, creating patches that feel alive rather than looped. These are explorations of how mathematical instability and probabilistic logic can generate musically useful modulation.</p>
+    <p>Others combine classical approaches as a starting point and push them in unconventional directions.</p>
+    <p>A few probably grew more out of curiousity for unusual modulation sources and I am still searching for the right musical context.</p>
+  </div>
+  <details class="dropdown dropdown--bold">
+      <summary class="dropdown-title">Current firmwares</summary>
+
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#mod1-lfo" target="_blank" rel="noopener noreferrer">Mod1 LFO</a></div>
+        <div class="dropdown-item-desc">Multi waveform LFO. Selectable waveforms: Sine, Triangle, Square, Saw, Random Slope, MaxTable waveforms.</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#3chan-lfo" target="_blank" rel="noopener noreferrer">3chan LFO</a></div>
+        <div class="dropdown-item-desc">Three channel LFO. Selectable waveforms: Triangle, Square, Sine, Random Slope.</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#randomwalk" target="_blank" rel="noopener noreferrer">Randomwalk</a></div>
+        <div class="dropdown-item-desc">Random Walk with Gravity Mode + Lagged Output. The lagged version creates beautiful dancing relationships, when modulated via CV in.</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#bezier-curve-with-spike-jitter-mode" target="_blank" rel="noopener noreferrer">Bezier curve with spike jitter mode</a></div>
+        <div class="dropdown-item-desc">Smooth random CV source with additional spike and jitter mode.</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#sample-and-hold-with-slew" target="_blank" rel="noopener noreferrer">Sample and hold with slew</a></div>
+        <div class="dropdown-item-desc">Classical sample and hold function with an internal noise source that can be biased. Sample & hold and Slewed output</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#enhanced-bernoulli-gate-and-loop-sequencer-with-glitch-bursts" target="_blank" rel="noopener noreferrer">Enhanced Bernoulli Gate and Loop Sequencer with glitch bursts</a></div>
+        <div class="dropdown-item-desc">This firmware combines a probabilistic Bernoulli gate with a step sequencer, providing flexible trigger manipulation and glitchy bursts for randomness, controlled probabilities, and rhythmic chaos.</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#pot1-recorder" target="_blank" rel="noopener noreferrer">Pot1 recorder</a></div>
+        <div class="dropdown-item-desc">You can record movement of pot1 while holding down the button. Once let go it will loop the recording.</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#turing-machine-klee-style-sequencer-with-quantized-and-unquantized-cv-out" target="_blank" rel="noopener noreferrer">Turing Machine Klee-style sequencer with quantized and unquantized CV out</a></div>
+        <div class="dropdown-item-desc">This firmware turns your Mod1 into a Turing Machine / Klee-style sequencer with quantized and unquantized CV out.</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#dual-ad-envelope" target="_blank" rel="noopener noreferrer">Dual AD envelope</a></div>
+        <div class="dropdown-item-desc">Two independent Attack–Decay envelopes with shared attack and release knobs. Variations are stronger at shorter attack/release settings, lighter at longer ones.</div>
+      </div>
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#procedurally-generated-triple-wavetable-lfo" target="_blank" rel="noopener noreferrer">Procedurally Generated Triple Wavetable LFO</a></div>
+        <div class="dropdown-item-desc">Triple wavetable / terrain LFO with CV speed modulation input and probabilistic SloMo mode. On each button press, three independent wavetables (“terrains”) are generated.</div>
+      </div>     
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#lorenz-system" target="_blank" rel="noopener noreferrer">Lorenz System</a></div>
+        <div class="dropdown-item-desc">Lorenz Attractors are great for organic, non-repeating CV movement, chaotic but not random. This system inspired the popular 'butterfly effect' metaphor, where small changes can lead to dramatically different outcomes</div>
+      </div>           
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#hindmarsh-rose-model---neuron-bursting-lfo" target="_blank" rel="noopener noreferrer">Hindmarsh-Rose Model - Neuron Bursting LFO</a></div>
+        <div class="dropdown-item-desc">A 3D neuron model that produces periodic repetitive patterns and bursting based on the Hindmarsh-Rose Model.</div>
+      </div>    
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#kuramoto-model---coupled-oscillator-synchronization-lfo" target="_blank" rel="noopener noreferrer">Kuramoto Model - Coupled Oscillator Synchronization LFO</a></div>
+        <div class="dropdown-item-desc">A model of coupled phase oscillators that exhibits spontaneous synchronization.</div>
+      </div>    
+      <div class="dropdown-item">
+        <div class="dropdown-item-name"><a href="https://github.com/rob-scape/hgw-mod1-firmwares#izhikevich-neuron-model---neuron-spiking-lfo" target="_blank" rel="noopener noreferrer">Izhikevich Neuron Model - Neuron Spiking LFO</a></div>
+        <div class="dropdown-item-desc">A computationally efficient model that reproduces 20+ different neuron firing patterns.</div>
+      </div>         
+    </details>
+
+
+    <div class="section link-list">
+      <p><a href="https://robertheel.com/content/mod1firmwareflasher/" target="_blank" rel="noopener noreferrer">Firmware flasher</a></p>
+      <p>The <a href="https://github.com/rob-scape/hgw-mod1-firmwares" target="_blank" rel="noopener noreferrer">GitHub repo</a> covers everything in depth.</p>
+    </div>
+
+
+
+  </main>
+  <footer>
+    <p>© 2026 Robert Heel · <a href="../imprint.html">imprint</a>  · <a href="../datenschutz.html">privacy</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>
